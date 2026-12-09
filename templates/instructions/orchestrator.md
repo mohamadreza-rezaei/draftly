@@ -4,7 +4,7 @@ Called from [templates/instructions/README.md](README.md) and [playbooks/seo.md]
 
 Run these stages only for an SEO piece. A direct email or a social pack does not enter this order.
 
-1. Read the saved site profile when `profile_fetched_at` is set. Do not crawl. If the profile is missing, stop and tell the owner. The shape of a profile is [module-a-site-profile.md](module-a-site-profile.md).
+1. Read the saved site profile when `profile_fetched_at` is set. Fetch only when it is null. The owner supplies the site URL. The fetch and the profile shape are in [module-a-site-profile.md](module-a-site-profile.md). If the site does not answer, stop. Do not invent a profile.
 2. Read the saved content plan when one exists and the owner has not marked it stale. Do not rebuild it. If no plan exists, or the owner marked it stale, follow [module-b-keyword-plan.md](module-b-keyword-plan.md): market keywords, then intent, then clusters, then the plan. Skip the search-volume prompt. A model-written volume is not a measured number. If that plan step fails and no plan is saved, stop and tell the owner. Do not invent a fallback plan.
 3. For one plan row, in order:
    - Duplicate check: [module-c-duplicate.md](module-c-duplicate.md). A duplicate is skipped, not rewritten.

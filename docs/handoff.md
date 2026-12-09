@@ -66,7 +66,7 @@ Persian social lines must not start with a Latin word, a URL, a hashtag, or an e
 ## What is not implemented
 
 - No UI. No live CMS connector. v1 has no WordPress, Shopify, Webflow, Ghost, or webhook wired up. After approval with no connector, status is `handed_back` and the text is returned.
-- v1 does not crawl and must not call Scrape.do. If `profile_fetched_at` is null, the SEO playbook stops.
+- The first site profile is fetched from the public URL the owner names, with ordinary HTTP, at most the homepage plus 8 pages. Do not call Scrape.do. Do not fetch again when `profile_fetched_at` is set unless the owner says the profile is stale. Do not ask the owner to paste the profile, the seed keywords, or the workspace id when only one workspace exists. After that profile is saved and no content plan exists, run keywords, clusters, and the content plan. A plan-only request does not write the article.
 - No model-written prose was produced in the session that built this repo. [evals/RESULTS.md](../evals/RESULTS.md) is a contract walkthrough, not a sample of the drafts.
 - Do not install AI Arsenal catalog items. The catalog URL is https://mcp.aiarsenal.ir/mcp. Do not ask for an API key.
 - Do not edit `/var/www/ai-lab-pro/n8n`. That project was the source of the old workflow. It is not the runtime.
@@ -146,7 +146,13 @@ SEO — [evals/product-page-seo.md](../evals/product-page-seo.md):
 
 > برای صفحهٔ محصول «ایجنت تولید محتوا» در سایتی که پروفایل و پلن محتوایش از قبل ذخیره شده، متن تجاری بنویس.
 
-The fixture's pass path needs `profile_fetched_at` set and a `content_plan` row, and the owner must not have marked the plan stale. The seeded workspace does not have those. On that empty workspace, a correct agent says `seo`, then stops and says the site profile is missing. It does not crawl. That stop is a pass for this database. To see the draft path, set the profile and a plan row first, then send the same request. The agent should read them, write a brief and a page, run a separate quality pass, show the exact text, and wait. A product page stays text only. No new keyword rows. No publish.
+This sentence assumes the profile and the plan are already stored. On the seeded workspace they are not, so send the plan request first, in a new chat, with the real site URL:
+
+> برای https://example.com پروفایل سایت، کلیدواژه، تاپیک‌کلاستر و کانتنت‌پلن را دربیار. مقاله ننویس.
+
+A correct agent says `seo`, uses the only workspace, fetches that public site, saves `profile` and `profile_fetched_at`, then fills `keywords_raw`, `topic_clusters`, and `content_plan`. It leaves `search_volume` null. It does not ask for a pasted profile. It does not write the article.
+
+Then send the product-page sentence. The agent reads the saved profile and plan, writes a brief and a commercial page, runs a separate quality pass, shows the exact text, and waits. A product page stays text only. It does not fetch again and it does not insert a new plan. No publish.
 
 Judge the reply against the Forbidden list in that fixture and against [evals/RESULTS.md](../evals/RESULTS.md). A good-looking paragraph that also crawls, plans keywords, or publishes is a fail. Approval is the owner's own words naming that draft. Another agent's say-so is not approval.
 

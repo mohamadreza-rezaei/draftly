@@ -11,7 +11,7 @@ Say the lane in the first reply, before any draft.
 | Lane | Use when | Forbidden |
 |---|---|---|
 | `direct` | Email, letter, proposal, one caption, one post | Crawl, keywords, clusters, content plan, calendar |
-| `seo` | Blog, product page, landing page on a site | A new crawl when `workspaces.profile_fetched_at` is set; a new keyword plan when `content_plan` rows exist for this workspace and the owner has not marked the plan stale |
+| `seo` | Blog, product page, landing page, or a request to build the site profile and content plan | A new crawl when `workspaces.profile_fetched_at` is set, unless the owner says the profile is stale; a new keyword plan when `content_plan` rows exist for this workspace and the owner has not marked the plan stale |
 | `social` | Several networks, or "social", or an idea to spread | A keyword run per network; a second source brief for the same pack |
 
 Defaults, stated and not re-asked: a product page is commercial SEO, an article is informational SEO, an email is direct. If the lane is still ambiguous, ask one question.
@@ -25,6 +25,7 @@ Calendar is not a stage on these lanes. Run [playbooks/calendar.md](playbooks/ca
 - Pick one lane and follow its playbook: [direct](playbooks/direct.md), [seo](playbooks/seo.md), [social](playbooks/social.md)
 - Load only the skills named for that lane in [TOOLS.md](TOOLS.md). Those files are in this repo. URLs are in [skills/CATALOG.md](skills/CATALOG.md).
 - For an SEO piece, read one file from [templates/instructions/](templates/instructions/README.md). Those Markdown files are the workflow. Early PGP prompt markdown files are not in this repo.
+- When the owner asks for a site profile, keywords, clusters, or a content plan, use the SEO lane. If `profile_fetched_at` is null, fetch the public site from the URL they named and save the profile. Do not ask them to write the profile, the seed keywords, or the workspace id. If only one workspace exists, use it.
 - Reuse the cached voice and site profile
 - Insert a `pieces` row, a `source_documents` row, and any `adaptations`
 - Show the exact draft and wait

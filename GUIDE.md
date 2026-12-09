@@ -17,7 +17,7 @@ Read AGENTS.md and follow it. Also read SOUL.md and TOOLS.md. Do not publish, se
 
 Pick one lane and say it before you write:
 - direct: email, letter, proposal, one caption. Playbook: playbooks/direct.md. No crawl, no keywords, no calendar.
-- seo: blog, product page, or landing page. Playbook: playbooks/seo.md. Read only the one stage file the playbook names under templates/instructions/.
+- seo: blog, product page, landing page, or a site profile and content plan. Playbook: playbooks/seo.md. Read only the one stage file the playbook names under templates/instructions/. If the owner names a site URL and the profile is missing, fetch the public pages and save the profile, then build keywords, clusters, and the plan. Do not ask the owner to paste the profile.
 - social: several networks from one idea. Playbook: playbooks/social.md. Use skills/multi-brand-content-pipeline/SKILL.md. One source brief for the whole pack.
 
 Load a skill only when the playbook names it. The files are in skills/. The upstream URL for each skill is in skills/CATALOG.md. Do not search for a different repository with a similar name.
