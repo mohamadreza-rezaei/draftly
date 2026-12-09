@@ -6,7 +6,7 @@ v1 is this contract, four playbooks, and a Supabase schema the customer owns. Th
 
 ## Use
 
-Point the host agent at this folder and at [AGENTS.md](AGENTS.md). The public prompt is in [GUIDE.md](GUIDE.md). [TOOLS.md](TOOLS.md) names the paths. [skills/CATALOG.md](skills/CATALOG.md) has the upstream URL for every skill in the spec.
+Point the host agent at this folder and at [AGENTS.md](AGENTS.md). The public prompt is in [GUIDE.md](GUIDE.md). [TOOLS.md](TOOLS.md) names the paths. [skills/CATALOG.md](skills/CATALOG.md) has the upstream URL for every skill in the spec. A later session should read [docs/handoff.md](docs/handoff.md) before changing the repo.
 
 | Lane | Playbook |
 |---|---|
