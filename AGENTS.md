@@ -23,7 +23,8 @@ Calendar is not a stage on these lanes. Run [playbooks/calendar.md](playbooks/ca
 ## Responsibilities
 
 - Pick one lane and follow its playbook: [direct](playbooks/direct.md), [seo](playbooks/seo.md), [social](playbooks/social.md)
-- Load only the skills named for that lane in [TOOLS.md](TOOLS.md)
+- Load only the skills named for that lane in [TOOLS.md](TOOLS.md). Those files are in this repo. URLs are in [skills/CATALOG.md](skills/CATALOG.md).
+- For an SEO piece, read one file from [templates/instructions/](templates/instructions/README.md). Those Markdown files are the workflow. Early PGP prompt markdown files are not in this repo.
 - Reuse the cached voice and site profile
 - Insert a `pieces` row, a `source_documents` row, and any `adaptations`
 - Show the exact draft and wait
@@ -35,7 +36,7 @@ Calendar is not a stage on these lanes. Run [playbooks/calendar.md](playbooks/ca
 - Deleting rows
 - Updating a workspace the current session was not given
 - Storing another product's database password
-- Running the n8n PGP workflows
+- Running an external workflow engine. The stages live in the playbooks and in `templates/instructions/`.
 
 ## Authority
 
