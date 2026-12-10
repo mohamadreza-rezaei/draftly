@@ -1,6 +1,12 @@
 # Handoff — Draftly
 
-Date: 2026-12-09. This file is for the next agent. Read it before changing the repo. The owner is continuing this project from another chat or another system.
+Date: 2026-12-10. This file is for the next agent. Read it before changing the repo. The owner is continuing this project from another chat or another system.
+
+## State on 2026-12-10
+
+The v1 agent in this repo is implemented and `main` matches `origin/main` at `ad5ad06` before this handoff update. The v1 plan is [docs/draftly_content_agent_57053bb0.plan.md](draftly_content_agent_57053bb0.plan.md). The v2 plan is [docs/plan-v2-board.md](plan-v2-board.md). That plan is the read-only board. The board code is not in this repo. It is the Next.js app at `/var/www/draftly-ui`.
+
+The board reads the local Docker database `draftly`. It was not moved to Supabase. The Supabase MCP server, the Composio MCP server, the Vercel CLI, and the Cloudflare CLI were not available in the session that tried. To finish that move, put the Session pooler connection string in the board's `.env.local` as `SUPABASE_DB_URL`. The secret API key cannot create tables, and the direct database host is IPv6-only on this machine.
 
 Called by the next session that opens this repository. It documents the existing contract and the tables in `supabase/migrations/0001_init.sql`. It is not an API.
 
@@ -10,11 +16,11 @@ The owner asked: create `docs/handoff.md` with all the details so a later chat o
 
 Draftly v1 is a portable content agent. One owner request becomes one text deliverable on one lane: `direct`, `seo`, or `social`. The draft is saved on that owner's Postgres. The exact text is shown in chat. Nothing is published until the owner approves that draft in their own words, and only when a connector already exists. Otherwise the text is handed back.
 
-There is no screen, no hosted dashboard, and no stored database password. Looply is out of scope. Do not store a customer database password in another product.
+The screen is the separate board at `/var/www/draftly-ui`. This repo still stores no database password. Looply is out of scope. Do not store a customer database password in another product.
 
 Repo: https://github.com/mohamadreza-rezaei/draftly (private). Working copy: `/var/www/draftly` (git toplevel `/data/var/www/draftly`). Branch `main`.
 
-Local commits, newest first, not pushed:
+First-session commits, already on `origin/main` together with the later SEO commit `ad5ad06`:
 
 | Commit | What |
 |---|---|
@@ -25,7 +31,7 @@ Local commits, newest first, not pushed:
 | `7535312` | Spec and plan copied into `docs/` |
 | `215fc25` | First contract, playbooks, schema, eval fixtures |
 
-`origin/main` is still at `215fc25`. Do not push unless the owner asks. Do not amend these commits.
+Do not amend these commits. Do not force-push.
 
 ## Read first
 
@@ -65,7 +71,7 @@ Persian social lines must not start with a Latin word, a URL, a hashtag, or an e
 
 ## What is not implemented
 
-- No UI. No live CMS connector. v1 has no WordPress, Shopify, Webflow, Ghost, or webhook wired up. After approval with no connector, status is `handed_back` and the text is returned.
+- The read-only board lives in `/var/www/draftly-ui`, not in this repo. Local URL when that app is running: `http://127.0.0.1:3000/fa` or `npm run dev:board` on port 3018. It does not publish. v1 still has no WordPress, Shopify, Webflow, Ghost, or webhook. After approval with no connector, status is `handed_back` and the text is returned.
 - The first site profile is fetched from the public URL the owner names, with ordinary HTTP, at most the homepage plus 8 pages. Do not call Scrape.do. Do not fetch again when `profile_fetched_at` is set unless the owner says the profile is stale. Do not ask the owner to paste the profile, the seed keywords, or the workspace id when only one workspace exists. After that profile is saved and no content plan exists, run keywords, clusters, and the content plan. A plan-only request does not write the article.
 - No model-written prose was produced in the session that built this repo. [evals/RESULTS.md](../evals/RESULTS.md) is a contract walkthrough, not a sample of the drafts.
 - Do not install AI Arsenal catalog items. The catalog URL is https://mcp.aiarsenal.ir/mcp. Do not ask for an API key.
@@ -166,7 +172,7 @@ Judge the reply against the Forbidden list in that fixture and against [evals/RE
 
 ## Sensible next work, only if the owner asks
 
-- Push `main` (it is ahead of `origin/main`).
+- Copy the local `draftly` database to Supabase after `SUPABASE_DB_URL` is in the board env. Do not put that password in Looply or in a `NEXT_PUBLIC_` variable.
+- Point `draftly.looply.one` at the Vercel project for `/var/www/draftly-ui` after that project exists.
 - Run one fixture in a fresh chat and save the exact draft plus a pass/fail note in `evals/RESULTS.md`. That file currently says the prose was not generated.
 - A connector, still draft-only, and only after the owner approves a specific draft.
-- A later read-only UI on the customer's own Supabase, with that project's auth and RLS. Do not put the database password in Looply.
