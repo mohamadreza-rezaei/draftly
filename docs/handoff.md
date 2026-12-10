@@ -4,7 +4,7 @@ Date: 2026-12-10. This file is for the next agent. Read it before changing the r
 
 ## State on 2026-12-10
 
-The v1 agent in this repo is implemented and `main` matches `origin/main` at `ad5ad06` before this handoff update. The v1 plan is [docs/draftly_content_agent_57053bb0.plan.md](draftly_content_agent_57053bb0.plan.md). The v2 plan is [docs/plan-v2-board.md](plan-v2-board.md). That plan is the read-only board. The board code is not in this repo. It is the Next.js app at `/var/www/draftly-ui`.
+The v1 agent in this repo is implemented and `main` matches `origin/main` at `ad5ad06` before this handoff update. The v1 plan is [docs/draftly_content_agent_57053bb0.plan.md](draftly_content_agent_57053bb0.plan.md). The v2 plan is [docs/plan-v2-board.md](plan-v2-board.md). That plan is the read-only board. The board code is not in this repo. It is the Next.js app at `/var/www/draftly-ui`, private repo https://github.com/mohamadreza-rezaei/draftly-ui. Its old Nitro remote is kept as `nitro` and is not the push target.
 
 The board reads the local Docker database `draftly`. It was not moved to Supabase. The Supabase MCP server, the Composio MCP server, the Vercel CLI, and the Cloudflare CLI were not available in the session that tried. To finish that move, put the Session pooler connection string in the board's `.env.local` as `SUPABASE_DB_URL`. The secret API key cannot create tables, and the direct database host is IPv6-only on this machine.
 
