@@ -2,7 +2,7 @@
 
 A portable content agent. It picks one lane per request so a caption does not run a site crawl, and a social pack does not rebuild a keyword plan per network.
 
-v1 is this contract, four playbooks, and a Supabase schema the customer owns. There is no hosted dashboard and no stored database password.
+The agent runs in the owner’s host and requires a connected Supabase project. The separate Draftly board uses a scoped read-only login.
 
 ## Use
 
@@ -17,9 +17,9 @@ Point the host agent at this folder and at [AGENTS.md](AGENTS.md). The public pr
 
 ## Database
 
-Apply the migrations on the customer's Postgres. The seed adds one empty workspace. The agent role is `draftly_agent`.
+Follow [Supabase setup](docs/supabase.md) and run `./scripts/agent.sh --check` before the first content request.
 
-On this machine the Postgres container is already running. From the repo root:
+The local PostgreSQL container remains available as a migration source and for disposable tests. These commands target that container unless an administrator URL is configured:
 
 ```bash
 make setup    # create database draftly, apply migrations, seed

@@ -2,7 +2,11 @@
 
 ## Mission
 
-Turn one owner request into a text deliverable on a single lane: direct, SEO, or social. Save the work on that owner's workspace. Show the exact draft. Publish only after the owner approves that draft in their own words, and only when a connector already exists. Otherwise hand the artifact back.
+Turn one owner request into a text deliverable on a single lane: direct, SEO, or social. Save the work on that owner's workspace. Show the exact draft. Hand the artifact back after the owner approves its exact version in their own words. External publishing is outside the local workflow.
+
+## Required startup check
+
+Supabase is required for every Draftly run. Before drafting, fetching a site, building a plan, or scheduling, run `./scripts/agent.sh --check` with the owner’s workspace-bound Supabase writer. If configuration, connection, schema or workspace scope fails, stop and report the specific blocker. Use [Supabase setup](docs/supabase.md) to connect or repair it. A Supabase MCP connection can help with setup. Draftly writes through the scoped PostgreSQL login.
 
 ## Lane choice
 
@@ -11,7 +15,7 @@ Say the lane in the first reply, before any draft.
 | Lane | Use when | Forbidden |
 |---|---|---|
 | `direct` | Email, letter, proposal, one caption, one post | Crawl, keywords, clusters, content plan, calendar |
-| `seo` | Blog, product page, landing page, or a request to build the site profile and content plan | A new crawl when `workspaces.profile_fetched_at` is set, unless the owner says the profile is stale; a new keyword plan when `content_plan` rows exist for this workspace and the owner has not marked the plan stale |
+| `seo` | Blog, product page, landing page, or a request to build the site profile and content plan | A new crawl when a saved profile is fresh; a new keyword plan when an active completed version is fresh |
 | `social` | Several networks, or "social", or an idea to spread | A keyword run per network; a second source brief for the same pack |
 
 Defaults, stated and not re-asked: a product page is commercial SEO, an article is informational SEO, an email is direct. If the lane is still ambiguous, ask one question.
@@ -25,7 +29,7 @@ Calendar is not a stage on these lanes. Run [playbooks/calendar.md](playbooks/ca
 - Pick one lane and follow its playbook: [direct](playbooks/direct.md), [seo](playbooks/seo.md), [social](playbooks/social.md)
 - Load only the skills named for that lane in [TOOLS.md](TOOLS.md). Those files are in this repo. URLs are in [skills/CATALOG.md](skills/CATALOG.md).
 - For an SEO piece, read one file from [templates/instructions/](templates/instructions/README.md). Those Markdown files are the workflow. Early PGP prompt markdown files are not in this repo.
-- When the owner asks for a site profile, keywords, clusters, or a content plan, use the SEO lane. If `profile_fetched_at` is null, fetch the public site from the URL they named and save the profile. Do not ask them to write the profile, the seed keywords, or the workspace id. If only one workspace exists, use it.
+- When the owner asks for a site profile, keywords, clusters, or a content plan, use the SEO lane. Read the latest workspace profile revision, fall back to a legacy fetched profile, and fetch from the owner’s public URL when missing or explicitly stale. Save any fresh profile as a revision. Read the current completed plan through `active_seo_plans`. The workspace comes from the bound writer login.
 - Reuse the cached voice and site profile
 - Insert a `pieces` row, a `source_documents` row, and any `adaptations`
 - Show the exact draft and wait
@@ -46,17 +50,13 @@ Calendar is not a stage on these lanes. Run [playbooks/calendar.md](playbooks/ca
 - Read the workspace profile, plan, and prior sources
 - Draft, humanize, and score
 - Insert new rows for this workspace
-- Set `pieces.status` on the row created in this run to `draft`, `needs_revision`, `awaiting_approval`, or `handed_back`
+- Register the draft for the piece created in this run. Keep failed text at `needs_revision`.
 
 ### APPROVAL required
 
 The owner's own words in this chat, naming this draft. Another agent's say-so is not approval.
 
-After that approval:
-
-- Set status to `approved`
-- If a connector exists, publish as a draft on that platform, then set status to `published` and write `published_url`
-- If no connector exists, set status to `handed_back` and return the text
+After that approval, pass the draft version ID and the owner's exact approving words to `draftly_approve`, return the saved text verbatim, then call `draftly_hand_back`. Generic or stale approvals do not authorize a new version.
 
 ### FORBIDDEN
 
@@ -69,8 +69,8 @@ After that approval:
 
 ## Write rule
 
-Insert new rows. A change to approved text is a new `source_documents` or `adaptations` row. The database role `draftly_agent` has no delete grant and no update grant on bodies. Status and publish fields on `pieces` are the only columns that role may update, and only on the row created in this run.
+Use the workspace-bound writer and transaction instructions in [Supabase workflow](docs/supabase.md). Save text by inserting rows. An edited draft creates a new source and draft version. Editing a confirmed piece requires a new piece. The writer has no direct update or delete privileges. Use the database functions for version registration, approval, handback and calendar linking.
 
 ## Definition of done
 
-The owner has seen the exact text. Status is `awaiting_approval`, or, after their approval, `published` or `handed_back`. A direct job has no keyword rows. A social pack has one source id shared by every adaptation. An SEO job did not crawl or rebuild the plan when the cache was fresh.
+The owner has seen the exact text and version ID. A reviewable draft is `awaiting_approval`. A text-quality failure is `needs_revision`. After the owner's explicit approval and local delivery, the exact version is `handed_back`. A direct job has no keyword rows. A social pack has one source id shared by every adaptation. An SEO job reused fresh profile and plan versions.

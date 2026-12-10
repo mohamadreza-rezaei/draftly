@@ -4,7 +4,7 @@ Read only this file after the article text has passed the quality check. A produ
 
 One featured image and up to three in-post images. Take H2 headings from the article, in order.
 
-- Featured image: wide horizontal frame. Use the featured prompt from the article meta when it exists. Otherwise use the fallback below.
+- Featured image: wide horizontal frame. Create the featured prompt from the approved text and the fallback below.
 - In-post image 1: the first H2.
 - In-post image 2: the third H2 (index 2). If the article has fewer headings, use the second H2.
 - In-post image 3: the second-to-last H2, so it sits before the conclusion.
@@ -21,4 +21,4 @@ Featured: Editorial photograph for a blog article about the article context. Wid
 
 In-post: Editorial photograph for that section's H2, horizontal, then the style line. The second and third images must be a different scene from the earlier ones.
 
-A product page in Draftly v1 does not generate images.
+Insert only verified generated images into the article. Check that they load, match their sections, and have descriptive alt text. Omit unavailable images and record the reason. Product and landing pages stay text only.

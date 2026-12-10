@@ -1,15 +1,15 @@
 # Module A — site profile
 
-This file is the site-profile stage. If `profile_fetched_at` is set and the owner did not say the profile is stale, use the saved profile and do not fetch again.
+This file is the site-profile stage. Reuse the latest `workspace_profiles` revision, or the legacy fetched profile when no revision exists. A request to refresh the profile allows a new fetch.
 
-If it is null, fetch the public site. The owner only names the URL. Do not ask them to write the profile or the seed keywords. Do not call Scrape.do or any paid crawler. Do not log in.
+For a first or requested refresh, fetch the public site. The owner only names the URL. Do not ask them to write the profile or the seed keywords. Do not call Scrape.do or any paid crawler. Do not log in.
 
 1. Request the homepage.
 2. Request `/sitemap.xml` on the same host when it exists.
 3. From the sitemap or the homepage links, fetch at most 8 more pages on that same host. Skip other hosts, files, and login pages.
 4. Keep the visible text. Drop menus, footers, and scripts.
 5. Fill the object in the prompt below from that text. Uncertain fields stay null. Seed keywords stay in the site language, about 20 to 25 of them. Search volume is not part of this profile.
-6. Save it on `workspaces.profile`, save the URL on `site_url`, and set `profile_fetched_at`.
+6. Insert a profile revision in `workspace_profiles` with the workspace ID, verified site URL and profile object. The database records the timestamp.
 
 If the site does not answer, stop and say the fetch failed. Do not return a demo profile.
 

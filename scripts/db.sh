@@ -17,6 +17,7 @@ fi
 MIGRATIONS="${ROOT}/supabase/migrations"
 SEED="${ROOT}/supabase/seed.sql"
 CHECK="${ROOT}/supabase/tests/check_grants.sql"
+WORKFLOW_CHECK="${ROOT}/supabase/tests/check_workflow.sql"
 CONTAINER="${DRAFTLY_PG_CONTAINER:-postgres}"
 DB_NAME="${DRAFTLY_DB:-draftly}"
 TEST_DB="${DRAFTLY_TEST_DB:-draftly_test}"
@@ -73,15 +74,16 @@ SQL
 
 apply_migrations() {
   local db="$1"
-  local file
-  local found=0
+  local files
   shopt -s nullglob
-  for file in "${MIGRATIONS}"/*.sql; do
-    found=1
-    run_file "$db" "$file"
-  done
+  files=("${MIGRATIONS}"/*.sql)
   shopt -u nullglob
-  [[ "$found" -eq 1 ]] || die "no migrations in ${MIGRATIONS}"
+  [[ "${#files[@]}" -gt 0 ]] || die "no migrations in ${MIGRATIONS}"
+  {
+    printf 'BEGIN;\n'
+    cat "${files[@]}"
+    printf '\nCOMMIT;\n'
+  } | run_sql "$db"
 }
 
 cmd_migrate() {
@@ -98,26 +100,30 @@ cmd_seed() {
 
 cmd_check() {
   run_file "$DB_NAME" "$CHECK"
+  run_file "$DB_NAME" "$WORKFLOW_CHECK"
   printf 'Grant check passed on %s\n' "$DB_NAME"
 }
 
-cmd_test() {
+cmd_test() (
   if [[ -n "${DRAFTLY_DB_URL:-}" ]]; then
     die "db test uses a throwaway database. Unset DRAFTLY_DB_URL and use the Docker container."
   fi
-  require_name "$TEST_DB"
+  local test_db="${TEST_DB}_${BASHPID}_${RANDOM}"
+  require_name "$test_db"
+  [[ "${#test_db}" -le 63 ]] || die 'test database prefix is too long'
   local user
   user="$(pg_user)"
   [[ -n "$user" ]] || die "POSTGRES_USER is not set on container ${CONTAINER}"
-  docker exec -i "$CONTAINER" psql -U "$user" -d postgres -v ON_ERROR_STOP=1 \
-    -c "DROP DATABASE IF EXISTS ${TEST_DB};" \
-    -c "CREATE DATABASE ${TEST_DB};"
-  apply_migrations "$TEST_DB"
-  run_file "$TEST_DB" "$CHECK"
-  docker exec -i "$CONTAINER" psql -U "$user" -d postgres -v ON_ERROR_STOP=1 \
-    -c "DROP DATABASE IF EXISTS ${TEST_DB};"
-  printf 'Grant check passed on %s, then the database was dropped\n' "$TEST_DB"
-}
+  test_admin() {
+    docker exec -i "$CONTAINER" psql -U "$user" -d postgres -v ON_ERROR_STOP=1 "$@"
+  }
+  test_admin -c "CREATE DATABASE ${test_db}"
+  trap 'test_admin -c "DROP DATABASE ${test_db}"' EXIT
+  apply_migrations "$test_db"
+  run_file "$test_db" "$CHECK"
+  run_file "$test_db" "$WORKFLOW_CHECK"
+  printf 'Grant and workflow checks passed on %s\n' "$test_db"
+)
 
 usage() {
   cat <<EOF
@@ -132,7 +138,7 @@ Environment:
   DRAFTLY_DB_URL         psql URL. When set, migrate/seed/check use it.
   DRAFTLY_PG_CONTAINER   Docker container (default: postgres)
   DRAFTLY_DB             Database name (default: draftly)
-  DRAFTLY_TEST_DB        Throwaway name for test (default: draftly_test)
+  DRAFTLY_TEST_DB        Throwaway database name prefix (default: draftly_test)
 EOF
 }
 

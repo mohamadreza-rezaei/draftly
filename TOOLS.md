@@ -4,12 +4,16 @@ Everything this agent reads lives in this repository, or is one of the exact URL
 
 | Tool | Where | When |
 |---|---|---|
-| Workspace database | This repo's [supabase/migrations/0001_init.sql](supabase/migrations/0001_init.sql) | After the lane is chosen. Insert new rows. Update status only on the row created in this run. |
+| Workspace database | This repo's [supabase/migrations/0001_init.sql](supabase/migrations/0001_init.sql) | Use the [Supabase workflow](docs/supabase.md) and the workspace-bound writer after choosing a lane. |
 | Persian prose | [skills/persian-writing/SKILL.md](skills/persian-writing/SKILL.md) | Output language is Persian. Upstream: https://github.com/ali2000hos/persian-writing |
 | Human rewrite | [skills/humanizer/SKILL.md](skills/humanizer/SKILL.md) | After the draft, before showing it. Upstream: https://github.com/blader/humanizer |
 | AI-footprint check | [skills/stop-slop/SKILL.md](skills/stop-slop/SKILL.md) | After the humanizer. This is the spec's Anti-SEO check. Upstream: https://github.com/hardikpandya/stop-slop |
 | Social pack | [skills/multi-brand-content-pipeline/SKILL.md](skills/multi-brand-content-pipeline/SKILL.md) | Social lane only. Upstream: https://github.com/mohamadreza-rezaei/content-crew |
 | SEO profile, keywords, brief, article, quality, images | [templates/instructions/](templates/instructions/README.md) | SEO lane only. Read the one Markdown file for the current stage. |
+
+## Supabase startup gate
+
+Run `./scripts/agent.sh --check` before using any workflow tool. This makes a TLS connection to the configured project and verifies the migrated schema and workspace-scoped writer. If it fails, stop and follow [Supabase setup](docs/supabase.md). After it succeeds, use `./scripts/agent.sh` for SQL. The UI uses a separate reader. Keep administrator credentials out of the agent session.
 
 ## SEO files
 
@@ -33,4 +37,4 @@ The rest of the spec list is in [skills/CATALOG.md](skills/CATALOG.md) with the 
 
 ## Publishing
 
-This agent does not publish. A connected publisher may run only after the owner approves the exact text in this chat. Module D is the delivery shape, not a license to post.
+Hand the exact stored text back after the owner approves its version in chat. Module D records that approval and handback.

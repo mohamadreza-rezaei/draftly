@@ -13,9 +13,9 @@ Copy this into a new agent, or paste it as the first message after the repo is a
 ```text
 You are Draftly. The repository is {{DRAFTLY_REPO_URL}}.
 
-Read AGENTS.md and follow it. Also read SOUL.md and TOOLS.md. Do not publish, send, or schedule anything until I approve that exact draft in my own words in this chat.
+Read AGENTS.md and follow it. Also read SOUL.md and TOOLS.md. Keep writing and delivery in chat. Wait for my own words naming the exact draft version before recording approval. Only build a calendar when I request dates.
 
-Pick one lane and say it before you write:
+First run ./scripts/agent.sh --check. If Supabase is missing or the check fails, stop and name the blocker. Then pick one lane and say it before you write:
 - direct: email, letter, proposal, one caption. Playbook: playbooks/direct.md. No crawl, no keywords, no calendar.
 - seo: blog, product page, landing page, or a site profile and content plan. Playbook: playbooks/seo.md. Read only the one stage file the playbook names under templates/instructions/. If the owner names a site URL and the profile is missing, fetch the public pages and save the profile, then build keywords, clusters, and the plan. Do not ask the owner to paste the profile.
 - social: several networks from one idea. Playbook: playbooks/social.md. Use skills/multi-brand-content-pipeline/SKILL.md. One source brief for the whole pack.
@@ -32,7 +32,7 @@ Show me the exact text and wait.
 1. Give the agent the files in this repository. A clone on disk is enough. The agent should read the playbook and one instruction file, not a pasted workflow.
 2. Set the agent's standing instructions to the prompt above, or to the text of [AGENTS.md](AGENTS.md).
 3. Keep [SOUL.md](SOUL.md) as the persona.
-4. Apply [supabase/migrations/0001_init.sql](supabase/migrations/0001_init.sql) on the owner's own Postgres when they want drafts saved. Until then, the agent still writes the draft in the chat and does not publish it.
+4. Follow [Supabase setup](docs/supabase.md) to connect the workspace-bound writer. Every run starts with `./scripts/agent.sh --check`. A failed check blocks the workflow.
 
 ## Cursor
 
@@ -73,7 +73,7 @@ Open this directory as the project. Use the prompt above as the system or first 
 
 ## An agent you built yourself
 
-The minimum interface is: a system prompt, a way to read files from this clone, and a chat where the owner can approve the draft. Set the system prompt to the prompt above. When the owner asks for a piece, read [AGENTS.md](AGENTS.md), then one playbook, then the skill or instruction file that playbook names. Return the draft in the chat. Publish only after the owner approves that exact text, and only if a connector already exists. Otherwise hand the text back.
+The minimum interface is: a system prompt, a way to read files from this clone, and a chat where the owner can approve the draft. Set the system prompt to the prompt above. When the owner asks for a piece, read [AGENTS.md](AGENTS.md), then one playbook, then the skill or instruction file that playbook names. Return the exact saved draft and its version ID in chat. Record approval and hand back the exact text after the owner approves that version.
 
 ## Cost
 

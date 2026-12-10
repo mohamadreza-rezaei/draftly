@@ -57,8 +57,6 @@ Overall quality_level (judge the article as a whole, not by averaging the criter
     "no_keyword_stuffing": "missing | weak | adequate | strong",
     "faq_section_present": "missing | weak | adequate | strong",
     "conclusion_with_cta": "missing | weak | adequate | strong",
-    "featured_image_present": "missing | weak | adequate | strong",
-    "in_post_image_present": "missing | weak | adequate | strong",
     "no_conversational_language": "missing | weak | adequate | strong",
     "title_tag_length_ok": "missing | weak | adequate | strong",
     "meta_description_length_ok": "missing | weak | adequate | strong",
@@ -76,9 +74,9 @@ Overall quality_level (judge the article as a whole, not by averaging the criter
 }
 
 Decision rules:
-- Do not return a passed flag or an overall number. The workflow decides pass or fail from these labels.
+- Do not return a passed flag or an overall number. Text passes at above_medium or high. Evaluate images separately after text passes and only for eligible long articles. Apply the keyword and heading requirements to the requested page type. A FAQ or a conclusion is optional for a commercial product page.
 - word_count_actual is a real word count, not a rating.
-- keyword_in_title, keyword_in_first_100_words, featured_image_present, in_post_image_present, no_conversational_language, eeat_signals_present, and ai_tell_phrases_absent are strict. If any of them is missing or weak, quality_level must be low, below_medium, or medium.
+- keyword_in_title, keyword_in_first_100_words, no_conversational_language, eeat_signals_present, and ai_tell_phrases_absent are strict. If any of them is missing or weak, quality_level must be low, below_medium, or medium.
 - If word_count_met is missing, quality_level must be low, below_medium, or medium.
 - If title_tag_length_ok or meta_description_length_ok is missing or weak, list it in issues. It does not by itself block above_medium or high.
 - eeat_signals_present is weak or missing when the article reads generic instead of specific and experience-driven.

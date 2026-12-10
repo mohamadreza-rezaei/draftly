@@ -31,7 +31,7 @@ VALUES
     'draft'
   );
 
--- The direct email path stores no keyword row.
+-- The direct lane trigger rejects SEO rows.
 DO $$
 BEGIN
   IF (SELECT count(*) FROM keywords_raw WHERE origin_piece_id = '20000000-0000-4000-8000-000000000001') <> 0 THEN
@@ -84,42 +84,5 @@ BEGIN
 END
 $$;
 
-SET ROLE draftly_agent;
-SELECT set_config('app.workspace_id', '10000000-0000-4000-8000-000000000001', true);
-SELECT set_config('app.owner_id', '10000000-0000-4000-8000-0000000000aa', true);
-
-DO $$
-BEGIN
-  UPDATE pieces
-  SET status = 'handed_back'
-  WHERE id = '20000000-0000-4000-8000-000000000001';
-  IF NOT FOUND THEN
-    RAISE EXCEPTION 'agent could not update status on its own piece';
-  END IF;
-END
-$$;
-
-DO $$
-BEGIN
-  UPDATE pieces
-  SET status = 'published'
-  WHERE workspace_id = '10000000-0000-4000-8000-000000000002';
-  IF FOUND THEN
-    RAISE EXCEPTION 'agent updated another workspace of the same owner';
-  END IF;
-END
-$$;
-
-DO $$
-BEGIN
-  DELETE FROM pieces WHERE id = '20000000-0000-4000-8000-000000000001';
-  RAISE EXCEPTION 'agent delete was granted';
-EXCEPTION
-  WHEN insufficient_privilege THEN
-    NULL;
-END
-$$;
-
-RESET ROLE;
-
+-- The current login-scoping and write grants are exercised in check_workflow.sql.
 ROLLBACK;

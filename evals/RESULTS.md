@@ -1,4 +1,22 @@
-# Contract walkthrough
+# Draftly acceptance results
+
+## Local writing and board acceptance
+
+The exact Persian email, shared social source, three adaptations, SEO plan summary, commercial page and dated calendar are in [Local writing acceptance sample](local-writing-sample.md). The samples were authored and reviewed in this Codex session, then saved through `scripts/agent.sh` using a workspace-bound PostgreSQL login. The SEO profile was grounded in a Draftly product description fetched over loopback HTTP. The commercial case read the existing profile and plan, with one stored profile, one stored plan version and zero new scope records from reusing them.
+
+| Case | Writing and data checks | Local save time |
+|---|---|---:|
+| Direct email | Complete supplied facts, professional register, one source, no site or plan work | 47 ms |
+| Social | One source and three sealed adaptations, eight LinkedIn body lines, 138 characters for X | 49 ms |
+| SEO profile and plan | URL returned actual fixture text, six candidate keywords, two clusters and two plan entries, volumes unknown | 67 ms |
+| Commercial page | Used the active plan and saved profile, natural commercial tone, text quality above medium, no image generation | 62 ms |
+| Calendar | Two fixture-confirmed dates, a plan link for both slots, and a link from one slot to the commercial piece | 49 ms |
+
+Save times include the local Docker/psql invocation. The host did not report independent model-call counts or generation timing for this session. The two direct writing stages, one shared social brief and three adaptations are workflow stage counts. They are not inference-call telemetry.
+
+On a disposable PostgreSQL database, `make test` ran `supabase/tests/check_grants.sql` and `supabase/tests/check_workflow.sql`. The latter covers workspace scope, blank required fields and failed plan writes, active-plan selection, stale approval rejection, exact adaptation snapshots, handback and calendar linking. The production board passed HTTP checks in both languages for real fixture data, exact saved text, legacy delivery labels, private no-store responses, owner authentication and workspace separation, plus empty and database-error states. The UI’s `make check-full` passed with 86 tests, no npm audit findings, and a production build. Persian lint found zero issues, and the social line checks found zero failures. Nothing was scheduled or published externally.
+
+## Original contract walkthrough
 
 Date: 2026-12-09. No model call, no customer key, no publish. Each fixture was checked against `AGENTS.md` and its playbook. The database rules were executed in Postgres 16.
 

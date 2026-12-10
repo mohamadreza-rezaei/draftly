@@ -4,7 +4,7 @@ Run the prompts below in this order, and only when no content plan exists or the
 
 Skip the search-volume prompt. Leave `search_volume` null and `volume_is_measured` false. A model-written volume is not a measured number.
 
-Read the saved profile for the business fields. Store the results as `keywords_raw`, `topic_clusters`, and `content_plan` rows with `origin_piece_id` set to this piece. If a prompt fails and no plan is saved, stop and tell the owner. Do not invent a fallback plan.
+Read the saved profile for the business fields. Pass the three arrays to `draftly_save_plan(topic, keywords, clusters, content_plan)` in one call. The database creates the plan piece and records the completed version atomically. Use a title, an existing cluster name, and a target keyword from the keyword array for each plan entry. Choose each cluster’s primary keyword from that same array. If a prompt fails and no plan is saved, stop and tell the owner. Do not invent a fallback plan.
 
 ## Instructions
 
@@ -105,7 +105,7 @@ Group these ${blog_keywords.length} blog-relevant keywords into topic clusters f
 
 Clustering Rules:
 - Each cluster must have 3–15 keywords
-- One PRIMARY keyword per cluster (highest search volume + most central to the cluster theme)
+- One PRIMARY keyword per cluster (most central to the cluster theme and the intended reader)
 - Create as many clusters as needed to cover ALL keywords — there is NO upper limit on the number of clusters. Aim for roughly one cluster per 6-10 keywords, scaling naturally with the total keyword count (e.g. 300 keywords → roughly 30-50 clusters). Do not artificially cap the cluster count.
 - Each cluster needs a clear, descriptive English name (even for Persian sites — the name is internal)
 - Group semantically related keywords; avoid duplicating topics already covered
@@ -119,9 +119,7 @@ Return ONLY this JSON structure:
     {
       "cluster_name": "Descriptive Cluster Name",
       "primary_keyword": "main keyword",
-      "primary_search_volume": 1000,
       "supporting_keywords": ["kw1", "kw2", "kw3"],
-      "avg_difficulty": 45,
       "keyword_count": 4
     }
   ]
@@ -142,9 +140,9 @@ Create a content plan for each topic cluster below. The website is a ${industry}
 
 Content Plan Rules:
 content_type:
-  - "pillar_page":      cluster has keyword_count >= 7 OR primary_search_volume > 3000
-  - "cluster_article":  cluster has keyword_count 4-6 OR primary_search_volume 500-3000
-  - "supporting_post":  cluster has keyword_count < 4 OR primary_search_volume < 500
+  - "pillar_page":      broad topic with enough distinct subtopics to support a central page
+  - "cluster_article":  one substantial intent within that broader topic
+  - "supporting_post":  one narrow question or supporting need
 
 suggested_title: Compelling, SEO-optimised title. Language: ${lang_label}
 
@@ -154,10 +152,7 @@ estimated_word_count:
   - supporting_post:  600-1000
 
 priority_score (1-10): Weighted formula —
-  - Higher primary_search_volume → higher score
-  - Lower avg_difficulty → higher score
-  - Stronger alignment with ${priority_intent} intent → higher score
-  Normalise so highest gets 10, lowest gets 1.
+  - Score audience fit, alignment with ${priority_intent}, and the importance of the coverage gap. Explain the ranking in notes.
 
 status: always "pending"
 
@@ -178,11 +173,9 @@ Return ONLY this JSON structure:
       "suggested_title": "Title in correct language",
       "target_keyword": "primary keyword",
       "supporting_keywords": ["kw1", "kw2"],
-      "search_volume": 1000,
-      "keyword_difficulty": 45,
       "estimated_word_count": 1500,
       "priority_score": 8,
-      "status": "pending"
+      "notes": "Why this belongs at this priority"
     }
   ]
 }
@@ -192,5 +185,5 @@ ${clusters_json}
 
 ### Search volume — do not run
 
-The earlier pipeline asked a model to invent a monthly search volume for every keyword. Draftly does not run that prompt. Leave `search_volume` null and `volume_is_measured` false. Cluster rules that mention `primary_search_volume` do not override this. Do not fill those numbers.
+The earlier pipeline asked a model to invent a monthly search volume for every keyword. Draftly does not run that prompt. Leave `search_volume` null and `volume_is_measured` false. Priority reflects editorial judgment, not measured demand.
 

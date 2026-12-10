@@ -2,6 +2,16 @@
 
 Date: 2026-12-10. This file is for the next agent. Read it before changing the repo. The owner is continuing this project from another chat or another system.
 
+## Supabase cutover on 2026-12-11
+
+The local board and writer now connect to the migrated Supabase project. Every agent run must pass `./scripts/agent.sh --check` before using any lane. The original source tables and all 158 rows were verified against the destination. [Current setup and cutover record](supabase.md)
+
+## Local workflow update
+
+The current setup is in [local workflow](local-workflow.md). It supersedes the older status, profile and role notes below. The writer and reader use separate workspace-bound PostgreSQL logins. Use `scripts/agent.sh` for the writer. Profile revisions and complete SEO plans are preserved, and approval targets the exact registered version. Delivery in this slice is local handback.
+
+The local SQL and production UI acceptance results are in [the evals](../evals/RESULTS.md). This slice was exercised in disposable databases. Prepare and configure the intended permanent local workspace with the documented setup commands.
+
 ## State on 2026-12-10
 
 The v1 agent in this repo is implemented and `main` matches `origin/main` at `ad5ad06` before this handoff update. The v1 plan is [docs/draftly_content_agent_57053bb0.plan.md](draftly_content_agent_57053bb0.plan.md). The v2 plan is [docs/plan-v2-board.md](plan-v2-board.md). That plan is the read-only board. The board code is not in this repo. It is the Next.js app at `/var/www/draftly-ui`, private repo https://github.com/mohamadreza-rezaei/draftly-ui. Its old Nitro remote is kept as `nitro` and is not the push target.
