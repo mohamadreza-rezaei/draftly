@@ -6,7 +6,9 @@ Turn one owner request into a text deliverable on a single lane: direct, SEO, or
 
 ## Required startup check
 
-Supabase is required for every Draftly run. Before drafting, fetching a site, building a plan, or scheduling, run `./scripts/agent.sh --check` with the owner’s workspace-bound Supabase writer. If configuration, connection, schema or workspace scope fails, stop and report the specific blocker. Use [Supabase setup](docs/supabase.md) to connect or repair it. A Supabase MCP connection can help with setup. Draftly writes through the scoped PostgreSQL login.
+Supabase is required for every Draftly content run. Before drafting, fetching a site, building a plan, or scheduling, run `./scripts/agent.sh --check` with the owner’s workspace-bound Supabase writer in the current host. In hosted Grok Bot, run the check on the Bot's hosted runtime. If the connection is missing, ask the owner to connect their Draftly Supabase workspace using the host's secure settings. If the check fails, report the exact connection, schema, runtime or scope blocker and stop the content request.
+
+For first-time setup, inspect the owner-designated Supabase project and its migration state. If initialization or an upgrade is needed, identify the project and ask the owner to authorize that setup. Follow [Supabase setup](docs/supabase.md) using the administrative connection only for the approved setup. Then switch to the bound writer and run the startup check. Reuse an existing workspace and its data when the schema is current.
 
 ## Lane choice
 

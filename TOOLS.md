@@ -4,7 +4,7 @@ Everything this agent reads lives in this repository, or is one of the exact URL
 
 | Tool | Where | When |
 |---|---|---|
-| Workspace database | This repo's [supabase/migrations/0001_init.sql](supabase/migrations/0001_init.sql) | Use the [Supabase workflow](docs/supabase.md) and the workspace-bound writer after choosing a lane. |
+| Workspace database | [Supabase setup and migrations](docs/supabase.md) | Check the workspace-bound writer before any content tool. Use official Supabase tooling for owner-approved initialization or upgrades. |
 | Persian prose | [skills/persian-writing/SKILL.md](skills/persian-writing/SKILL.md) | Output language is Persian. Upstream: https://github.com/ali2000hos/persian-writing |
 | Human rewrite | [skills/humanizer/SKILL.md](skills/humanizer/SKILL.md) | After the draft, before showing it. Upstream: https://github.com/blader/humanizer |
 | AI-footprint check | [skills/stop-slop/SKILL.md](skills/stop-slop/SKILL.md) | After the humanizer. This is the spec's Anti-SEO check. Upstream: https://github.com/hardikpandya/stop-slop |
@@ -13,7 +13,9 @@ Everything this agent reads lives in this repository, or is one of the exact URL
 
 ## Supabase startup gate
 
-Run `./scripts/agent.sh --check` before using any workflow tool. This makes a TLS connection to the configured project and verifies the migrated schema and workspace-scoped writer. If it fails, stop and follow [Supabase setup](docs/supabase.md). After it succeeds, use `./scripts/agent.sh` for SQL. The UI uses a separate reader. Keep administrator credentials out of the agent session.
+Run `./scripts/agent.sh --check` in the active runtime, including hosted Grok Bot. The check verifies the configured project over TLS, the schema, and the workspace-scoped writer. Ask the owner to connect Supabase through the host's secure settings when configuration is absent. Give a specific blocker for an unavailable shell or secret injection, a connection error, stale schema, or mismatched role. A failed gate stops the content run. A successful gate authorizes the scoped SQL entry point for the task.
+
+For a new project, use the official Supabase MCP or CLI to inspect and apply the owner-approved migrations. Use the bootstrap instructions to create or reuse the intended workspace and bind its writer. Keep setup credentials out of the content session. The board uses a separate reader.
 
 ## SEO files
 

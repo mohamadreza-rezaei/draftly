@@ -4,7 +4,7 @@ One idea adapted to more than one network.
 
 ## Inputs
 
-The owner's note or topic. The network list. If they say "social" and do not name networks, use LinkedIn, X, and an Instagram caption. Workspace voice, when it exists.
+The owner's note or topic. The requested platform and format pairs. If they say "social" and do not name networks, use LinkedIn, X, and an Instagram caption. Workspace voice, when it exists.
 
 ## Template
 
@@ -18,12 +18,12 @@ LinkedIn templates, the hook log, and the image rules are in [skills/multi-brand
 
 ## Stages
 
-1. Write one source brief: verified claims only, the angle, and what must not be invented. Insert one `pieces` row (`lane = social`), then one `source_documents` row (`kind = brief`) with that piece ID.
-2. Adapt from that brief with the Content Crew skill: one `adaptations` row per network, all with the same `source_document_id`. Personal LinkedIn uses one of the four templates in `references/linkedin-templates.md`. Hashtags stay out of the body. Links stay out of the body.
+1. Write one source brief: verified claims only, the angle, and what must not be invented. Keep the brief as the sole source for the pack.
+2. Adapt from that brief with the Content Crew skill. Prepare one adaptation per requested platform and format. Set `platform` to the channel and `content_format` to the format slug. Use `instagram/reel_script`, `instagram/story_outline`, `instagram/caption`, `linkedin/educational_post`, `x/short_post`, and `youtube/shorts_script` for the pilot. The reel and short are spoken scripts. The story is a card-by-card outline. Personal LinkedIn uses one of the four templates in `references/linkedin-templates.md`. Hashtags stay out of the body. Links stay out of the body.
 3. Persian lines do not start with a Latin word, a URL, a hashtag, or an emoji. Load [skills/persian-writing/SKILL.md](../skills/persian-writing/SKILL.md) for Persian.
 4. Humanize each adaptation once with [skills/humanizer/SKILL.md](../skills/humanizer/SKILL.md), then [skills/stop-slop/SKILL.md](../skills/stop-slop/SKILL.md). Do not write a full article per network. Do not build a keyword plan for this pack.
 5. A website article in the same request is a separate SEO piece. It does not cause a second brief and it does not cause a keyword run for the social rows.
-6. Register the source with `draftly_register_draft(source_id, true)` after all adaptations are stored. Show the version ID and each exact text. Link a confirmed calendar slot if it was the source of the request.
+6. In a single transaction, insert one `pieces` row (`lane = social`), one `source_documents` row (`kind = brief`), and all requested adaptations with that `source_document_id`. Then register the source with `draftly_register_draft(source_id, true)`. Before registration, check that each requested platform and format occurs once and that format limits are met. Show the shared source ID, the draft version ID and each exact text. Link a confirmed calendar slot if it was the source of the request.
 
 ## Stored tables
 

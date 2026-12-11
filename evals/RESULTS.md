@@ -1,5 +1,13 @@
 # Draftly acceptance results
 
+## v3.1 pilot readiness
+
+- The fresh workspace bootstrap created a scoped writer in disposable PostgreSQL. Repeating setup preserved the workspace, writer and stored draft data. A bootstrap request for the same workspace with a different owner failed.
+- The existing Supabase project applied the additive format migration. The Codex rehearsal used the bound writer, reused the active SEO plan, saved the direct, SEO and social drafts, and verified five formats and three dated slots. The rehearsal rolled back and left zero fixture pieces or calendar slots in the workspace.
+- The PostgreSQL grant and workflow checks passed. The UI full suite passed with 86 tests and a production build. The built board showed the five format labels and the three calendar rows in both locales using disposable data.
+- Hosted Grok Bot remains unverified. This session has no authorized hosted Bot runtime in which to configure the scoped credential and run the direct preflight. The fresh-schema test used disposable PostgreSQL. The existing managed Supabase project was tested separately.
+- The two-week usage log begins with real accepted work. [Prompts, exact rehearsal texts and tracking](v3-1-pilot.md)
+
 ## Local writing and board acceptance
 
 The exact Persian email, shared social source, three adaptations, SEO plan summary, commercial page and dated calendar are in [Local writing acceptance sample](local-writing-sample.md). The samples were authored and reviewed in this Codex session, then saved through `scripts/agent.sh` using a workspace-bound PostgreSQL login. The SEO profile was grounded in a Draftly product description fetched over loopback HTTP. The commercial case read the existing profile and plan, with one stored profile, one stored plan version and zero new scope records from reusing them.

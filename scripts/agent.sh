@@ -68,16 +68,39 @@ fi
 
 {
   cat <<'SQL'
-SELECT coalesce(public.draftly_workspace() IS NOT NULL
-  AND pg_has_role(session_user, 'draftly_agent', 'MEMBER')
-  AND NOT pg_has_role(session_user, 'draftly_board', 'MEMBER')
+SELECT to_regrole('draftly_agent') IS NOT NULL
+  AND to_regrole('draftly_board') IS NOT NULL
+  AND to_regprocedure('public.draftly_workspace()') IS NOT NULL
   AND to_regclass('public.active_seo_plans') IS NOT NULL
   AND to_regclass('public.draft_versions') IS NOT NULL
-  AND EXISTS (SELECT FROM pg_roles WHERE rolname = session_user AND NOT rolsuper AND NOT rolbypassrls), false)
-  AS draftly_writer_ok \gset
-\if :draftly_writer_ok
+  AND EXISTS (
+    SELECT FROM pg_catalog.pg_attribute
+    WHERE attrelid = to_regclass('public.adaptations') AND attname = 'content_format' AND NOT attisdropped
+  ) AS draftly_schema_ready \gset
+\if :draftly_schema_ready
 \else
-DO $$ BEGIN RAISE EXCEPTION 'A migrated Supabase project and workspace-bound writer are required'; END $$;
+DO $$ BEGIN RAISE EXCEPTION 'Draftly schema is missing or outdated. Apply the pending migrations as the project administrator.'; END $$;
+\endif
+
+SELECT coalesce(pg_has_role(session_user, 'draftly_agent', 'MEMBER')
+  AND NOT pg_has_role(session_user, 'draftly_board', 'MEMBER')
+  AND EXISTS (SELECT FROM pg_roles WHERE rolname = session_user AND NOT rolsuper AND NOT rolbypassrls), false)
+  AS draftly_writer_role \gset
+\if :draftly_writer_role
+\else
+DO $$ BEGIN RAISE EXCEPTION 'The database login must be the restricted draftly_agent writer.'; END $$;
+\endif
+
+SELECT public.draftly_workspace() IS NOT NULL AS draftly_workspace_bound,
+  has_column_privilege(session_user, 'public.adaptations', 'content_format', 'INSERT')
+    AS draftly_writer_format_grant \gset
+\if :draftly_workspace_bound
+\else
+DO $$ BEGIN RAISE EXCEPTION 'The Draftly writer has no workspace binding.'; END $$;
+\endif
+\if :draftly_writer_format_grant
+\else
+DO $$ BEGIN RAISE EXCEPTION 'The writer is missing INSERT permission on adaptations.content_format.'; END $$;
 \endif
 SQL
   if [[ "${1:-}" == --check ]]; then

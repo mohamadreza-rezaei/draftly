@@ -2,6 +2,10 @@
 
 Date: 2026-12-10. This file is for the next agent. Read it before changing the repo. The owner is continuing this project from another chat or another system.
 
+## v3.1 pilot readiness
+
+The [v3 cutover record](plan-v3-supabase-cutover.md) and [v3.1 pilot plan](plan-v3-1-host-pilot.md) are separate from the original plans. New agents follow [direct Supabase onboarding](supabase.md#first-run-onboarding-and-schema-upgrades). The additive format migration is applied to Draftly's Supabase project. Local acceptance and the existing scoped writer rehearsal passed. The hosted Grok Bot preflight and the two-week usage log are pending. [Acceptance and pilot inputs](../evals/RESULTS.md)
+
 ## Supabase cutover on 2026-12-11
 
 The local board and writer now connect to the migrated Supabase project. Every agent run must pass `./scripts/agent.sh --check` before using any lane. The original source tables and all 158 rows were verified against the destination. [Current setup and cutover record](supabase.md)

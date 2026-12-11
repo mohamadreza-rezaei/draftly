@@ -83,11 +83,26 @@ INSERT INTO pieces (workspace_id, lane, topic)
 VALUES (draftly_workspace(), 'social', 'social pack') RETURNING id AS social_piece \gset
 INSERT INTO source_documents (workspace_id, piece_id, kind, body)
 VALUES (draftly_workspace(), :'social_piece', 'brief', 'One source') RETURNING id AS social_source \gset
-INSERT INTO adaptations (workspace_id, source_document_id, platform, body) VALUES
-  (draftly_workspace(), :'social_source', 'linkedin', 'LinkedIn'),
-  (draftly_workspace(), :'social_source', 'x', 'X'),
-  (draftly_workspace(), :'social_source', 'instagram', 'Instagram');
-SELECT draftly_register_draft(:'social_source', true);
+-- Historical inserts have no format and remain readable.
+INSERT INTO adaptations (workspace_id, source_document_id, platform, body)
+VALUES (draftly_workspace(), :'social_source', 'instagram', 'Legacy caption');
+DO $$
+BEGIN
+  IF (SELECT count(*) FROM adaptations WHERE content_format IS NULL) <> 1 THEN
+    RAISE EXCEPTION 'format-less legacy adaptation is missing';
+  END IF;
+END $$;
+-- Seal five adaptations from one source, with separate formats for Instagram.
+INSERT INTO source_documents (workspace_id, piece_id, kind, body)
+VALUES (draftly_workspace(), :'social_piece', 'brief', 'One source for five formats')
+RETURNING id AS format_source \gset
+INSERT INTO adaptations (workspace_id, source_document_id, platform, content_format, body) VALUES
+  (draftly_workspace(), :'format_source', 'linkedin', 'educational_post', 'LinkedIn'),
+  (draftly_workspace(), :'format_source', 'x', 'short_post', 'X'),
+  (draftly_workspace(), :'format_source', 'instagram', 'reel_script', 'Instagram Reel'),
+  (draftly_workspace(), :'format_source', 'instagram', 'story_outline', 'Instagram Story'),
+  (draftly_workspace(), :'format_source', 'youtube', 'shorts_script', 'YouTube Short');
+SELECT draftly_register_draft(:'format_source', true);
 INSERT INTO calendar_slots (workspace_id, slot_on, topic, content_plan_id)
 SELECT draftly_workspace(), '2026-12-15', 'Example', id FROM content_plan
 WHERE origin_piece_id = :'plan_piece' RETURNING id AS slot_id \gset
@@ -97,7 +112,7 @@ DO $$
 BEGIN
   IF (SELECT count(*) FROM pieces WHERE status = 'handed_back') <> 1
      OR (SELECT count(*) FROM approvals WHERE draft_version_id IS NOT NULL) <> 1
-     OR (SELECT count(*) FROM draft_versions WHERE cardinality(adaptation_ids) = 3) <> 1
+     OR (SELECT count(*) FROM draft_versions WHERE cardinality(adaptation_ids) = 5) <> 1
      OR (SELECT count(*) FROM calendar_slots WHERE piece_id IS NOT NULL AND content_plan_id IS NOT NULL) <> 1 THEN
     RAISE EXCEPTION 'workflow records are incomplete';
   END IF;
@@ -131,6 +146,10 @@ RESET SESSION AUTHORIZATION;
 SET SESSION AUTHORIZATION :"board_role";
 DO $$
 BEGIN
+  IF (SELECT count(*) FROM adaptations WHERE platform = 'instagram'
+      AND content_format IN ('reel_script','story_outline')) <> 2 THEN
+    RAISE EXCEPTION 'board reader cannot distinguish Instagram formats';
+  END IF;
   IF (SELECT count(*) FROM workspaces) <> 1 OR has_table_privilege(current_user, 'pieces', 'INSERT') THEN
     RAISE EXCEPTION 'board must be a scoped reader';
   END IF;
