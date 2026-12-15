@@ -89,6 +89,8 @@ const aiTellBannedWords = [
 
 #### humanizerTells
 
+English reference only. For Persian, use the 26 patterns in [Persian Humanizer](../../skills/persian-humanizer/SKILL.md) together with [Persian Writing](../../skills/persian-writing/SKILL.md), as required by [language routing](../../TOOLS.md#language-routing).
+
 - Not-X-but-Y contrasts ("not just X, it's Y", "it's not X, it's Y") that add weight without adding a claim - state the point directly instead.
 - One-line dramatic closers that restate the paragraph before them ("That is the real win.", "Read that again.") - cut them or replace with a new fact.
 - Sayings that sound deep but are ordinary points in disguise ("the real question is", "at its core", "what really matters", "X is the Y of Z") - state the specific claim plainly.

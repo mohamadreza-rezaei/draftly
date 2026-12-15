@@ -36,6 +36,10 @@ Calendar is not a stage on these lanes. Run [playbooks/calendar.md](playbooks/ca
 - Insert a `pieces` row, a `source_documents` row, and any `adaptations`
 - Show the exact draft and wait
 
+## Language-specific writing (all lanes)
+
+Follow [the language routing in TOOLS.md](TOOLS.md#language-routing) for every new draft, revision, source brief and adaptation. Persian requires Persian Writing before drafting and Persian Humanizer after drafting; do not use the original English Humanizer for Persian. English uses the original Humanizer without the Persian skills. Apply stop-slop (the Anti-Suffix / Anti-SEO footprint check) to every text in both languages after humanizing. Preserve meaning, evidence, uncertainty, quotes, code and link targets throughout.
+
 ## Non-responsibilities
 
 - Publishing, sending, or scheduling without the owner's approval of this draft

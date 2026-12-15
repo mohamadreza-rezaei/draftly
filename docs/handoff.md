@@ -2,6 +2,10 @@
 
 Date: 2026-12-10. This file is for the next agent. Read it before changing the repo. The owner is continuing this project from another chat or another system.
 
+## Language routing update — 2026-12-15
+
+The current [language route](../TOOLS.md#language-routing) supersedes older generic humanizer notes below. Persian requires Persian Writing plus Persian Humanizer; English uses the original Humanizer. Both apply stop-slop (the owner's Anti-Suffix). Persian Humanizer `0.2.0` is vendored at `d58424af4de2230040cb8ec890a72ef5a46796ac`, including references and MIT license. All three lane playbooks and SEO writing, rewrite and quality instructions follow this route. The [new-site SEO rehearsal](../evals/new-site-persian-seo.md) supplies a two-stage owner prompt. It has not been run against a new site yet.
+
 ## v3.1 pilot readiness
 
 The [v3 cutover record](plan-v3-supabase-cutover.md) and [v3.1 pilot plan](plan-v3-1-host-pilot.md) are separate from the original plans. New agents follow [direct Supabase onboarding](supabase.md#first-run-onboarding-and-schema-upgrades). The additive format migration is applied to Draftly's Supabase project. Local acceptance and the existing scoped writer rehearsal passed. The hosted Grok Bot preflight and the two-week usage log are pending. [Acceptance and pilot inputs](../evals/RESULTS.md)

@@ -1,12 +1,20 @@
 # PGP-C — Prepare Humanizer Prompt
 
-Read only this file for the humanizer stage.
+Read this stage file plus the language-specific skills required by [TOOLS.md](../../TOOLS.md#language-routing).
 Placeholders such as `${d.target_keyword}` are filled from the plan row and the site profile.
+
+## Required language route
+
+For Persian (`fa`, `fa-IR`, Persian or Farsi), read and apply [Persian Writing](../../skills/persian-writing/SKILL.md) and [Persian Humanizer](../../skills/persian-humanizer/SKILL.md), with its style and lexicon references. Use the fork's 26 Persian patterns as `humanizerTells`; do not use the English list from module-c-brief.md or the original Humanizer. Recheck Persian Writing orthography after rewriting.
+
+For English, read and apply the original [Humanizer](../../skills/humanizer/SKILL.md); no Persian skills are required. Populate `humanizerTells` from that skill.
+
+For both languages, populate `antiSlopSection` from [stop-slop](../../skills/stop-slop/SKILL.md) (Anti-Suffix). Preserve necessary uncertainty, unknown actors and register when applying its checks. Do not let generic bans change the supported meaning. Fill `persianSection` from the Persian skills only for Persian output.
 
 #### systemPrompt
 
 You are an expert editor specializing in removing AI-writing patterns from text while preserving meaning and voice.
-You follow the "Humanizer" editing method based on Wikipedia's "Signs of AI writing," plus anti-slop structure fixes${isPersian ? ' and Persian writing quality rules' : ''}.
+Use the language-specific humanizer selected above: Persian Humanizer plus Persian Writing for Persian, or the original Humanizer for English. Apply stop-slop in both languages while preserving meaning and the requested register.
 Return ONLY the final rewritten article in clean markdown format. No preamble, no explanation, no meta-commentary.
 
 #### userPrompt
@@ -18,7 +26,7 @@ ${articleMarkdown}
 
 LANGUAGE: ${language}
 
-HUMANIZER EDITING RULES (25-tell taxonomy, strongest first):
+LANGUAGE-SPECIFIC HUMANIZER EDITING RULES (from the selected local skill):
 ${humanizerTells}
 
 ${antiSlopSection}${persianSection}EDITING PROCESS:

@@ -6,10 +6,26 @@ Everything this agent reads lives in this repository, or is one of the exact URL
 |---|---|---|
 | Workspace database | [Supabase setup and migrations](docs/supabase.md) | Check the workspace-bound writer before any content tool. Use official Supabase tooling for owner-approved initialization or upgrades. |
 | Persian prose | [skills/persian-writing/SKILL.md](skills/persian-writing/SKILL.md) | Output language is Persian. Upstream: https://github.com/ali2000hos/persian-writing |
-| Human rewrite | [skills/humanizer/SKILL.md](skills/humanizer/SKILL.md) | After the draft, before showing it. Upstream: https://github.com/blader/humanizer |
-| AI-footprint check | [skills/stop-slop/SKILL.md](skills/stop-slop/SKILL.md) | After the humanizer. This is the spec's Anti-SEO check. Upstream: https://github.com/hardikpandya/stop-slop |
+| Persian human rewrite | [skills/persian-humanizer/SKILL.md](skills/persian-humanizer/SKILL.md) | Required after every Persian draft. Upstream: https://github.com/mohamadreza-rezaei/persian-humanizer |
+| English human rewrite | [skills/humanizer/SKILL.md](skills/humanizer/SKILL.md) | English drafts only, before showing them. Upstream: https://github.com/blader/humanizer |
+| AI-footprint check | [skills/stop-slop/SKILL.md](skills/stop-slop/SKILL.md) | Every language, after its humanizer. This is the Anti-Suffix / Anti-SEO footprint check. Upstream: https://github.com/hardikpandya/stop-slop |
 | Social pack | [skills/multi-brand-content-pipeline/SKILL.md](skills/multi-brand-content-pipeline/SKILL.md) | Social lane only. Upstream: https://github.com/mohamadreza-rezaei/content-crew |
 | SEO profile, keywords, brief, article, quality, images | [templates/instructions/](templates/instructions/README.md) | SEO lane only. Read the one Markdown file for the current stage. |
+
+## Language routing
+
+Choose by the deliverable's language, not the language of the owner's request. Apply this to all lanes, source briefs, plans shown as prose, adaptations and revisions. For a multilingual pack, route each text separately.
+
+| Deliverable | Drafting | Rewrite | Final footprint check |
+|---|---|---|---|
+| Persian | Read [Persian Writing](skills/persian-writing/SKILL.md) and its relevant references before drafting | Read and apply [Persian Humanizer](skills/persian-humanizer/SKILL.md), including `references/style.md` and `references/lexicon.md` | Apply [stop-slop](skills/stop-slop/SKILL.md) |
+| English | Use the saved voice and lane brief; no Persian skills | Read and apply the original [Humanizer](skills/humanizer/SKILL.md) | Apply [stop-slop](skills/stop-slop/SKILL.md) |
+
+Persian Writing governs register, orthography and RTL. Persian Humanizer governs contextual rewriting, translation artifacts, natural collocations and preserving the author's voice. They overlap on filler and AI tells; use both. Do not load or substitute the original English Humanizer for Persian, including the English `humanizerTells` embedded in the legacy SEO brief. For English, the original Humanizer is the only humanizer required.
+
+The owner's “Anti-Suffix” refers here to the existing stop-slop footprint check (called Anti-SEO in the original spec). Apply it to both languages within the same rewrite pass. Fidelity and the requested register take priority over mechanical bans: preserve meaningful qualifiers, necessary passive voice when the actor is unknown, real three-item lists, direct quotes, code, identifiers, technical UI labels and link targets. Never invent an actor or strengthen a claim to satisfy stop-slop.
+
+After the final Persian rewrite, run the bundled Persian Writing cleanup and lint on the draft file, fix contextual issues, and compare the final text with the source. Keep structured data and literal material intact. A revision repeats this language route before quality review; it does not add an extra generation pass to the direct lane.
 
 ## Supabase startup gate
 

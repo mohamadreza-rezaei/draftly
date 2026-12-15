@@ -3,6 +3,8 @@
 Read only this file for the quality pass. Return the qualitative labels in this file. Do not invent a numeric score.
 Placeholders such as `${d.target_keyword}` are filled from the plan row and the site profile.
 
+Review against [language routing](../../TOOLS.md#language-routing): Persian Writing plus Persian Humanizer for Persian, original Humanizer for English, and stop-slop (Anti-Suffix) for both. Check Persian fluency, register, natural collocations, heading variety and orthography in context. Necessary uncertainty or passive voice is not an AI tell by itself. Any revision must repeat the same route before rechecking.
+
 #### systemPrompt
 
 You are an SEO content quality analyst combining traditional on-page SEO audit criteria with AI answer-engine (AEO/GEO) extractability checks and E-E-A-T content-quality review. Evaluate articles against SEO and quality criteria.

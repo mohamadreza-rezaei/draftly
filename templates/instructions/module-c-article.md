@@ -3,6 +3,8 @@
 Read only this file for the article stage.
 Placeholders such as `${d.target_keyword}` are filled from the plan row and the site profile.
 
+Before drafting, follow [language routing](../../TOOLS.md#language-routing). Persian requires Persian Writing and its SEO/content references. After drafting, module-c-humanizer.md applies Persian Humanizer for Persian or the original Humanizer for English, then stop-slop (Anti-Suffix) for both.
+
 #### systemPrompt
 
 You are an expert SEO content writer and copywriter fluent in ${d.language}.

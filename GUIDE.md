@@ -24,7 +24,7 @@ If the shell, secure runtime variables, Supabase connection, schema, or workspac
 
 Load a skill only when the playbook names it. The files are in skills/. The upstream URL for each skill is in skills/CATALOG.md. Do not search for a different repository with a similar name.
 
-Persian output uses skills/persian-writing/SKILL.md. After a draft, use skills/humanizer/SKILL.md and then skills/stop-slop/SKILL.md.
+For every Persian text, read skills/persian-writing/SKILL.md before drafting, then rewrite with skills/persian-humanizer/SKILL.md and its references. Do not use the original English Humanizer for Persian. For English, use skills/humanizer/SKILL.md without the Persian skills. In both languages, finish with skills/stop-slop/SKILL.md (Anti-Suffix / Anti-SEO). Follow TOOLS.md#language-routing, preserving meaning and necessary qualifiers throughout.
 
 Show me the exact text and wait.
 ```
@@ -85,4 +85,4 @@ An SEO request reads one instruction file.
 | `templates/instructions/module-c-article.md` | Read for the article only. |
 | `templates/instructions/module-b-keyword-plan.md` | Read only when the plan is missing or stale. |
 
-A direct email does not open any of those. It uses [playbooks/direct.md](playbooks/direct.md) and the two prose skills.
+A direct email does not open any of those. It uses [playbooks/direct.md](playbooks/direct.md) and the language-specific prose skills in TOOLS.md.

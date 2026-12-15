@@ -34,7 +34,7 @@ make test     # same check on a throwaway database, then drop it
 - [templates/instructions/](templates/instructions/README.md) is what an agent reads for an SEO piece, one stage at a time.
 - [GUIDE.md](GUIDE.md) is the prompt for Cursor, Claude, Grok Bot, Hermes, OpenClaw, OpenCode, or a custom agent.
 - [skills/multi-brand-content-pipeline/](skills/multi-brand-content-pipeline/SKILL.md) is Content Crew for a social pack.
-- [skills/persian-writing/](skills/persian-writing/SKILL.md), [skills/humanizer/](skills/humanizer/SKILL.md), and [skills/stop-slop/](skills/stop-slop/SKILL.md) are the prose skills, pinned to the commits in each `SOURCE.md`.
+- Persian uses [Persian Writing](skills/persian-writing/SKILL.md) and [Persian Humanizer](skills/persian-humanizer/SKILL.md); English uses the original [Humanizer](skills/humanizer/SKILL.md). Both finish with [stop-slop](skills/stop-slop/SKILL.md). See [language routing](TOOLS.md#language-routing); upstream commits are pinned in each `SOURCE.md`.
 
 ## Evals
 

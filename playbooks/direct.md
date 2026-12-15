@@ -10,7 +10,7 @@ The owner's request. Optional workspace `voice` and `audience`. Topic is the wor
 
 1. Ask only for essential facts missing from the request and workspace, at most three. When the request is complete and no voice is saved, use the register suited to the audience.
 2. Draft once, in that voice. Two model calls for the whole job: this draft, then the humanize pass. No third call.
-3. Humanize with [skills/humanizer/SKILL.md](../skills/humanizer/SKILL.md), then the footprint check in [skills/stop-slop/SKILL.md](../skills/stop-slop/SKILL.md). Persian output also follows [skills/persian-writing/SKILL.md](../skills/persian-writing/SKILL.md). The URLs are in [skills/CATALOG.md](../skills/CATALOG.md). Do not open a different humanizer or Persian-writing repository.
+3. Follow [language routing](../TOOLS.md#language-routing): Persian Writing before the Persian draft, Persian Humanizer for its rewrite; original Humanizer for English only. Apply stop-slop (Anti-Suffix) to both languages in the same humanize pass. Preserve supported meaning and run the Persian cleanup/lint when applicable. The URLs are in [skills/CATALOG.md](../skills/CATALOG.md).
 4. Insert one `pieces` row with `lane = direct` and one `source_documents` row (`kind` is `email`, `letter`, `proposal`, or `brief` for a caption).
 5. Register the final source with `draftly_register_draft(source_id, true)` and show the exact text with its version ID.
 
